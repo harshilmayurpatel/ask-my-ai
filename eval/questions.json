@@ -135,6 +135,27 @@
   ]
  },
  {
+  "q": "Has he worked on any healthcare projects?",
+  "section": "AI Readmission Risk Analyzer (healthcare NLP)",
+  "expect": [
+   "readmission"
+  ]
+ },
+ {
+  "q": "What NLP work has he done?",
+  "section": "AI Readmission Risk Analyzer (healthcare NLP)",
+  "expect": [
+   "notes"
+  ]
+ },
+ {
+  "q": "Does he know Power BI?",
+  "section": "Power BI Readmission Dashboard (in progress)",
+  "expect": [
+   "Power BI"
+  ]
+ },
+ {
   "q": "What is his salary expectation?",
   "section": null,
   "expect": [
