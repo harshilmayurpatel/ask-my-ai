@@ -158,6 +158,39 @@ def extractive_answer(docs: list[Document]) -> str:
     return "Here's what I found in Harshil's notes:\n" + body.strip()
 
 
+# Typography the model likes but people rarely type: em dashes, spaced en
+# dashes, non-breaking hyphens and narrow spaces. Cleaned while streaming.
+_CHAR_MAP = str.maketrans({"‑": "-", "‐": "-", " ": " ", " ": " "})
+
+
+class _Tidy:
+    """Streams text through, turning "word—word" or "word — word" into
+    "word, word". Trailing spaces are held back so a dash can still
+    replace them; en dashes inside ranges like 50–67% are kept."""
+
+    def __init__(self) -> None:
+        self.held, self.skip = "", False
+
+    def feed(self, text: str) -> str:
+        out = []
+        for ch in text.translate(_CHAR_MAP):
+            if ch == "—" or (ch == "–" and self.held):
+                self.held, self.skip = "", True
+                out.append(", ")
+            elif ch == " ":
+                if not self.skip:
+                    self.held += ch
+            else:
+                self.skip = False
+                out.append(self.held + ch)
+                self.held = ""
+        return "".join(out)
+
+    def flush(self) -> str:
+        rest, self.held = self.held, ""
+        return rest
+
+
 async def stream_answer(
     question: str, docs: list[Document], history: list[dict]
 ) -> AsyncIterator[str]:
@@ -167,6 +200,7 @@ async def stream_answer(
         return
     sent_any = False
     thinking, pending = False, ""
+    tidy = _Tidy()
     try:
         async for chunk in model.astream(_messages(question, docs, history)):
             if not chunk.content:
@@ -192,12 +226,13 @@ async def stream_answer(
                         out, pending = out + pending[:cut], pending[cut:]
                         break
                     out, pending, thinking = out + pending[:start], pending[start + 7:], True
+            out = tidy.feed(out)
             if out:
                 sent_any = True
                 yield out
         if pending and not thinking:
             sent_any = True
-            yield pending
+            yield tidy.feed(pending) + tidy.flush()
         note_llm(True)
     except Exception as err:  # rate limit, timeout, outage
         log.warning("LLM failed, using fallback: %s", err)
