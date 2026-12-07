@@ -1,5 +1,13 @@
 [
  {
+  "q": "What is his education?",
+  "section": "Education overview",
+  "expect": [
+   "Pace",
+   "Computer Engineering"
+  ]
+ },
+ {
   "q": "Where did Harshil study?",
   "section": "Master's degree",
   "expect": [
