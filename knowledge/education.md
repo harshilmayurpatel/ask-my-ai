@@ -19,4 +19,4 @@ Machine Learning, Artificial Intelligence, Data Science, Applied Data Science, D
 - INSPIRE Program - Pace University (badge)
 
 ## Research
-Harshil's research and conference presentation: he presented "Web Scraping and Data Analysis using BeautifulSoup" at ICERI (the International Conference of Education, Research and Innovation), mentored by Prof. Mary Tadeschi.
+Harshil's research paper "Web Scraping and Data Analysis using BeautifulSoup" was accepted for presentation at ICERI (the International Conference of Education, Research and Innovation), mentored by Prof. Mary Tadeschi.
