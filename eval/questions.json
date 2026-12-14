@@ -178,5 +178,12 @@
    "Harshil"
   ],
   "unanswerable": true
+ },
+ {
+  "q": "How can I quickly search his portfolio site?",
+  "section": "Portfolio website",
+  "expect": [
+   "Ctrl+K"
+  ]
  }
 ]
