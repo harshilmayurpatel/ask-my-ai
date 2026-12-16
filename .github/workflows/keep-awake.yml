@@ -1,0 +1,19 @@
+name: Keep Ask my AI awake
+
+# Render's free plan sleeps a service after 15 idle minutes, and the first
+# question after that waits for a cold start. A light ping every 10 minutes
+# keeps it warm. One service running all month stays inside the 750 free hours.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping /health
+        run: curl -fsS --retry 3 --retry-delay 20 --max-time 90 https://ask-my-ai.onrender.com/health
